@@ -7,21 +7,28 @@ import org.hibernate.cfg.Configuration;
 
 public class Main {
     public static void main(String[] args) {
+        Alien a1 = new Alien();
+        a1.setAid(101);
+        a1.setAname("prashant");
+        a1.setTech("Java");
 
-Student s1 = new Student();
-s1.setsName("monu");
-s1.setRollNO(114);
-s1.setsAge(34);
-        Configuration cfg = new Configuration();
-        cfg.addAnnotatedClass(com.abhi.Student.class);
-        cfg.configure();
-        SessionFactory sf = cfg.buildSessionFactory();
+
+        SessionFactory sf = new  Configuration()
+                .addAnnotatedClass(com.abhi.Alien.class)
+                .configure()
+                .buildSessionFactory();    // cfg.buildSessionFactory();
         Session session  =  sf.openSession();
 
         Transaction transaction = session.beginTransaction();
-         session.save(s1);
+         session.persist(a1);
           transaction.commit();
-        System.out.println(s1);
+
+
+
+
+          session.close();
+          sf.close();
+        System.out.println(a1);
 
         }
     }
